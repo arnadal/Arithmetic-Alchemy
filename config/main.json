@@ -11,48 +11,53 @@
   "game": {
     "startingGold": 0,
     "bonusPerExtraWay": 5,
-    "streakStep": 0.5
+    "streakStep": 0.5,
+    "queueSize": 4,
+    "looks": 4,
+    "tickMs": 100,
+    "feedbackSeconds": 1.8,
+    "perfectBonus": 10
   },
   "modes": {
     "easy": {
       "label": "Easy",
-      "grades": "Grades 2-3",
+      "grades": "Class 2-3",
       "min": 2,
       "max": 5,
       "patience": 40,
       "lives": 5,
       "gold": 10,
-      "blurb": "Small tables and very patient customers."
+      "blurb": "Tables 2 to 5, as first built in Class 2. Very patient customers."
     },
     "medium": {
       "label": "Medium",
-      "grades": "Grades 3-5",
+      "grades": "Class 3-4",
       "min": 2,
-      "max": 9,
+      "max": 10,
       "patience": 30,
       "lives": 4,
       "gold": 15,
-      "blurb": "Bigger bottles. Customers wait a bit less."
+      "blurb": "Tables 2 to 10, the core of Class 3 NCERT maths."
     },
     "hard": {
       "label": "Hard",
-      "grades": "Grades 5-8",
+      "grades": "Class 5-6",
       "min": 2,
       "max": 12,
       "patience": 24,
       "lives": 3,
       "gold": 20,
-      "blurb": "The full 2 to 12 shelf. Think fast!"
+      "blurb": "Tables 2 to 12. Goes past 10 for extra challenge."
     },
     "hardcore": {
       "label": "Hardcore",
-      "grades": "Grades 8+",
+      "grades": "Class 6+",
       "min": 2,
       "max": 12,
       "patience": 14,
       "lives": 2,
       "gold": 30,
-      "blurb": "Full shelf, tiny patience, almost no mistakes allowed."
+      "blurb": "Tables 2 to 12 with tiny patience and few hearts."
     }
   },
   "rules": [

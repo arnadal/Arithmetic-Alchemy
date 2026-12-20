@@ -8,7 +8,7 @@ export const metadata = {
   icons: { icon: '/favicon.svg', apple: '/icon-192.png' }
 };
 
-export const viewport = { themeColor: '#2a1b45' };
+export const viewport = { themeColor: '#3b2414' };
 
 export default function RootLayout({ children }) {
   return (

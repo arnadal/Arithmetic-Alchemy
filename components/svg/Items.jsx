@@ -29,10 +29,12 @@ const coin = () => {
   g.ellipse(6, 6, 5.5, 5.5, 'o').ellipse(5.5, 5.5, 4.5, 4.5, 'y').rect(5, 5, 2, 2, 'k').rect(3, 3, 2, 1, 'h');
   return g.outline().rows();
 };
-const flame = () => {
+// Three hand-shaped flame frames; <Fire> cycles through them so the fire flickers in place.
+const flame = (f) => {
   const g = new Grid(10, 14);
-  g.ellipse(5, 9, 4.5, 4.5, 'r').trap(0, 7, 5, 6, 1, 9, 'r');
-  g.ellipse(5, 10, 3, 3.5, 'o').trap(4, 9, 5, 6, 3, 7, 'o').ellipse(5, 11, 1.8, 2.5, 'y');
+  const [top, lean] = [[1, 0], [0, 1], [2, -1]][f];
+  g.ellipse(5, 9.5, 4.5, 4.5, 'r').trap(top, 8, 5 + lean, 6 + lean, 1, 9, 'r');
+  g.ellipse(5, 10.5, 3, 3.5, 'o').trap(4 + top, 9, 5 + lean, 6 + lean, 3, 7, 'o').ellipse(5, 11.5, 1.8, 2.5, 'y');
   return g.rows();
 };
 const lantern = () => {
@@ -46,7 +48,7 @@ const lantern = () => {
 const BOTTLE = bottle();
 const MINI = miniBottle();
 const COIN = coin();
-const FLAME = flame();
+const FLAMES = [0, 1, 2].map(flame);
 const LANTERN = lantern();
 const HEART = ['..kkk.kkk..', '.kRRRkRRRk.', 'kRhRRRRRRRk', 'kRhRRRRRRRk', 'kRRRRRRRRRk', '.kRRRRRRRk.', '..kRRRRRk..', '...kRRRk...', '....kRk....', '.....k.....'];
 const SPARKLE = ['...y...', '...y...', '..yyy..', 'yyyyyyy', '..yyy..', '...y...', '...y...'];
@@ -56,5 +58,11 @@ export const MiniBottle = ({ hue = 280, ...p }) => <PixelArt rows={MINI} palette
 export const Coin = (p) => <PixelArt rows={COIN} palette={{ k: '#4a3000', o: '#c98a1a', y: '#ffd23f', h: '#fff3a6' }} title="Gold coin" {...p} />;
 export const Heart = (p) => <PixelArt rows={HEART} palette={{ k: '#2a1a12', R: '#e8445a', h: '#ffb3c1' }} title="Heart" {...p} />;
 export const Sparkle = (p) => <PixelArt rows={SPARKLE} palette={{ y: '#fff3a6' }} {...p} />;
-export const Flame = (p) => <PixelArt rows={FLAME} palette={{ r: '#e8392c', o: '#ff9a1f', y: '#ffe55c' }} {...p} />;
+export const Fire = (p) => (
+  <g>
+    {FLAMES.map((rows, i) => (
+      <PixelArt key={i} rows={rows} palette={{ r: '#e8392c', o: '#ff9a1f', y: '#ffe55c' }} className="a-fr" style={{ animationDelay: `${-i * 0.2}s` }} {...p} />
+    ))}
+  </g>
+);
 export const Lantern = (p) => <PixelArt rows={LANTERN} palette={{ k: '#2a1a12', r: '#e03a2c', R: '#a82a20', h: '#ff9a8a' }} {...p} />;
