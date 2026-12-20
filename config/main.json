@@ -1,0 +1,66 @@
+{
+  "title": "Arithmetic Alchemy",
+  "defaultMode": "easy",
+  "maxNameLength": 14,
+  "leaderboard": {
+    "maxEntries": 8,
+    "storeLimit": 100,
+    "maxPotions": 5000,
+    "refreshMs": 10000
+  },
+  "game": {
+    "startingGold": 0,
+    "bonusPerExtraWay": 5,
+    "streakStep": 0.5
+  },
+  "modes": {
+    "easy": {
+      "label": "Easy",
+      "grades": "Grades 2-3",
+      "min": 2,
+      "max": 5,
+      "patience": 40,
+      "lives": 5,
+      "gold": 10,
+      "blurb": "Small tables and very patient customers."
+    },
+    "medium": {
+      "label": "Medium",
+      "grades": "Grades 3-5",
+      "min": 2,
+      "max": 9,
+      "patience": 30,
+      "lives": 4,
+      "gold": 15,
+      "blurb": "Bigger bottles. Customers wait a bit less."
+    },
+    "hard": {
+      "label": "Hard",
+      "grades": "Grades 5-8",
+      "min": 2,
+      "max": 12,
+      "patience": 24,
+      "lives": 3,
+      "gold": 20,
+      "blurb": "The full 2 to 12 shelf. Think fast!"
+    },
+    "hardcore": {
+      "label": "Hardcore",
+      "grades": "Grades 8+",
+      "min": 2,
+      "max": 12,
+      "patience": 14,
+      "lives": 2,
+      "gold": 30,
+      "blurb": "Full shelf, tiny patience, almost no mistakes allowed."
+    }
+  },
+  "rules": [
+    "A customer asks for a potion number, like 48.",
+    "Click two bottles. They multiply: 6 x 8 = 48.",
+    "Match the number to sell the potion and earn gold.",
+    "Make it another way (4 x 12) before they leave for bonus gold and a streak.",
+    "Customers lose patience. Be quick!",
+    "A wrong mix costs a heart. No hearts left, and the shop closes."
+  ]
+}

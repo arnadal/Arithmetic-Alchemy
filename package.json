@@ -1,0 +1,23 @@
+{
+  "name": "arithmetic-alchemy",
+  "author": "AR Nadal Verma",
+  "description": "An interesting arithmetic game for alchemists who are interested",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3"
+  }
+}
