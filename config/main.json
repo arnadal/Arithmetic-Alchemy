@@ -2,6 +2,8 @@
   "title": "Arithmetic Alchemy",
   "defaultClass": 3,
   "maxNameLength": 14,
+  "lobbyMusic": true,
+  "gameMusic": true,
   "leaderboard": {
     "maxPotions": 5000,
     "refreshMs": 10000

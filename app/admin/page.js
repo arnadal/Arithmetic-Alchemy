@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { LIMITS, STEP, validate } from '@/lib/settings';
+import { LIMITS, STEP, TOGGLES, validate } from '@/lib/settings';
+import Panel, { LobbyBackground } from '@/components/Panel';
 import './admin.css';
 
 const TABS = ['Game', 'Classes', 'Leaderboard', 'Rules'];
@@ -11,9 +12,9 @@ function Row({ label, value, range: [lo, hi], step = 1, onChange }) {
   return (
     <div className="a-row">
       <span>{label}</span>
-      <button onClick={() => move(-1)} disabled={value <= lo} aria-label={`Lower ${label}`}>◀</button>
+      <button className="btn" onClick={() => move(-1)} disabled={value <= lo} aria-label={`Lower ${label}`}>◀</button>
       <b>{value}</b>
-      <button onClick={() => move(1)} disabled={value >= hi} aria-label={`Raise ${label}`}>▶</button>
+      <button className="btn" onClick={() => move(1)} disabled={value >= hi} aria-label={`Raise ${label}`}>▶</button>
     </div>
   );
 }
@@ -33,6 +34,26 @@ export default function Admin() {
     } catch { setMsg('Could not reach the server.'); }
   };
   useEffect(() => { request('GET'); }, []);
+  const exportBoard = async () => {
+    try {
+      const { entries } = await (await fetch('/api/leaderboard', { cache: 'no-store' })).json();
+      const url = URL.createObjectURL(new Blob([JSON.stringify({ entries }, null, 2)], { type: 'application/json' }));
+      Object.assign(document.createElement('a'), { href: url, download: `leaderboard-${new Date().toISOString().slice(0, 10)}.json` }).click();
+      URL.revokeObjectURL(url);
+      setMsg(`Exported ${entries.length} scores.`);
+    } catch { setMsg('Export failed.'); }
+  };
+  const importBoard = async ({ target }) => {
+    const file = target.files[0];
+    target.value = ''; // lets the same file be picked again
+    if (!file) return;
+    try {
+      const res = await fetch('/api/leaderboard', { method: 'PUT', body: await file.text() });
+      const data = await res.json();
+      setMsg(data.error ?? `Imported ${data.imported} of ${data.total} scores.`);
+    } catch { setMsg('Import failed.'); }
+  };
+
   if (!cfg) return <main className="admin">{msg || 'Loading...'}</main>;
 
   const rows = (values, spec, save) => Object.entries(spec).map(([k, r]) => (
@@ -42,13 +63,20 @@ export default function Admin() {
   const errors = validate(cfg).errors;
 
   return (
-    <main className="admin">
-      <div className="a-box">
-        <header><h1>SHOP SETTINGS</h1><Link href="/">EXIT</Link></header>
-        <nav>{TABS.map((t) => <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>
+    <>
+      <LobbyBackground />
+      <main className="admin">
+        <Panel title="SHOP SETTINGS" className="a-box">
+        <nav>{TABS.map((t) => <button key={t} className={t === tab ? 'btn' : 'btn alt'} onClick={() => setTab(t)}>{t}</button>)}</nav>
         <section>
           {tab === 'Game' && <>
-            <label className="a-text">Title<input value={cfg.title} maxLength={30} onChange={(e) => set({ title: e.target.value })} /></label>
+            <label className="a-text">Title<input className="field-box" value={cfg.title} maxLength={30} onChange={(e) => set({ title: e.target.value })} /></label>
+            {Object.entries(TOGGLES).map(([k, label]) => (
+              <div className="a-row" key={k}>
+                <span>{label}</span>
+                <button className={cfg[k] ? 'btn' : 'btn alt'} aria-pressed={cfg[k]} onClick={() => set({ [k]: !cfg[k] })}>{cfg[k] ? 'ON' : 'OFF'}</button>
+              </div>
+            ))}
             {rows(cfg, LIMITS.top, set)}
             {rows(cfg.game, LIMITS.game, (game) => set({ game }))}
           </>}
@@ -57,20 +85,28 @@ export default function Admin() {
             <hr />
             {rows(cfg.classes[cls - 1], LIMITS.cls, (c) => set({ classes: cfg.classes.map((old, i) => (i === cls - 1 ? c : old)) }))}
           </>}
-          {tab === 'Leaderboard' && rows(cfg.leaderboard, LIMITS.leaderboard, (leaderboard) => set({ leaderboard }))}
+          {tab === 'Leaderboard' && <>
+            {rows(cfg.leaderboard, LIMITS.leaderboard, (leaderboard) => set({ leaderboard }))}
+            <hr />
+            <div className="a-text">
+              <button className="btn" onClick={exportBoard}>EXPORT</button>
+              <label className="btn">IMPORT<input type="file" accept=".json,application/json" onChange={importBoard} hidden /></label>
+            </div>
+          </>}
           {tab === 'Rules' && <>
             {cfg.rules.map((rule, i) => (
               <div className="a-text" key={i}>
-                <input value={rule} maxLength={110} onChange={(e) => set({ rules: cfg.rules.map((r, j) => (j === i ? e.target.value : r)) })} />
-                <button onClick={() => set({ rules: cfg.rules.filter((_, j) => j !== i) })} disabled={cfg.rules.length < 2} aria-label="Remove rule">✕</button>
+                <input className="field-box" value={rule} maxLength={110} onChange={(e) => set({ rules: cfg.rules.map((r, j) => (j === i ? e.target.value : r)) })} />
+                <button className="btn alt" onClick={() => set({ rules: cfg.rules.filter((_, j) => j !== i) })} disabled={cfg.rules.length < 2} aria-label="Remove rule">✕</button>
               </div>
             ))}
-            {cfg.rules.length < 8 && <button onClick={() => set({ rules: [...cfg.rules, ''] })}>ADD RULE</button>}
+            {cfg.rules.length < 8 && <button className="btn" onClick={() => set({ rules: [...cfg.rules, ''] })}>ADD RULE</button>}
           </>}
         </section>
         <p role="status">{errors?.join(' · ') ?? msg}</p>
-        <footer><button onClick={() => request('DELETE')}>DEFAULTS</button><button className="on" disabled={!!errors} onClick={() => request('POST', cfg)}>SAVE</button></footer>
-      </div>
-    </main>
+        <footer><Link href="/" className="btn alt">EXIT</Link><button className="btn alt" onClick={() => request('DELETE')}>DEFAULTS</button><button className="btn" disabled={!!errors} onClick={() => request('POST', cfg)}>SAVE</button></footer>
+        </Panel>
+      </main>
+    </>
   );
 }

@@ -72,9 +72,9 @@ input::placeholder { color: rgba(207, 180, 138, .6); }
 .landing { gap: 3vh; padding: 3vh 3vw; }
 .landing .dash { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
 .dash > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
-.dash .panel { padding: 2vh 1.6vw; background: rgba(36, 21, 11, .15); backdrop-filter: none; text-shadow: 2px 2px 0 #000; }
+.dash .panel, .admin .panel { padding: 2vh 1.6vw; background: rgba(36, 21, 11, .15); backdrop-filter: none; text-shadow: 2px 2px 0 #000; }
 .dash .panel:has(.dd-list) { z-index: 20; }
-.dash .panel-title { margin-bottom: 1.5vh; font-size: clamp(11px, 1.9vh, 16px); }
+.dash .panel-title, .admin .panel-title { margin-bottom: 1.5vh; font-size: clamp(11px, 1.9vh, 16px); }
 .dash .form { display: grid; grid-template-columns: 1fr 1fr; align-content: space-between; gap: 1.2vh 1.4vw; }
 .form .facts, .form .btn { grid-column: 1 / -1; }
 .form .btn { margin: 0 0 8px; padding: 1.4vh; }

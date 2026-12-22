@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { hueFor, numbersFor } from '@/lib/game';
+import { postScore } from '@/lib/player';
 import { useGame } from '@/lib/engine';
 import { anim } from '@/lib/animations';
 import { WorkshopMap } from './svg/Scenery';
@@ -58,6 +59,19 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
   const [record, setRecord] = useState(false);
   const front = s.queue[0];
 
+  const latest = useRef(s);
+  useEffect(() => { latest.current = s; });
+
+  // Saves unfinished games left through the browser (Back, refresh or closing the tab).
+  useEffect(() => {
+    const leave = () => {
+      const { over, sold } = latest.current;
+      if (!over && sold) postScore({ name, cls, potions: sold }).catch(() => {});
+    };
+    window.addEventListener('pagehide', leave);
+    return () => { window.removeEventListener('pagehide', leave); leave(); };
+  }, [name, cls]);
+
   useEffect(() => {
     if (!record) return;
     new Audio('/confetti.mp3').play().catch(() => {});
@@ -67,7 +81,7 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
 
   useEffect(() => {
     if (!s.over || s.sold === 0) return;
-    fetch('/api/leaderboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, cls, potions: s.sold }) })
+    postScore({ name, cls, potions: s.sold })
       .then(async (r) => {
         if (!r.ok) return setSaved('Could not save your score.');
         setSaved('Score saved to the leaderboard!');
@@ -84,7 +98,7 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
       </WorkshopMap>
 
       <div className="hud">
-        <button className="chip btn-chip" onClick={() => router.push('/')}>RETURN</button>
+        <button className="chip btn-chip" onClick={() => dispatch({ type: 'end' })}>RETURN</button>
         <span className="chip">{name}<span className="badge">Class {cls}</span></span>
         <span className="chip right"><Coin scale={2} /><b>{s.gold}</b></span>
         <span className="chip"><Bottle hue={130} scale={1} /><b>{s.sold}</b></span>
