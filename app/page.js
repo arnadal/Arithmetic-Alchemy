@@ -1,5 +1,7 @@
-import { config } from '@/config';
+'use client';
+import { config as defaults } from '@/config';
 import { anim } from '@/lib/animations';
+import { useConfig } from '@/lib/player';
 import PlayPanel from '@/components/PlayPanel';
 import Leaderboard from '@/components/Leaderboard';
 import Rules from '@/components/Rules';
@@ -8,7 +10,8 @@ import { Bottle } from '@/components/svg/Items';
 import { Customer, LOOKS } from '@/components/svg/Characters';
 
 export default function Home() {
-  const [first, second] = config.title.toUpperCase().split(' ');
+  const config = useConfig() ?? defaults;
+  const [first, ...rest] = config.title.toUpperCase().split(' ');
   return (
     <>
       <div className="bg-map" aria-hidden="true"><WorkshopMap className={anim.float}>
@@ -18,14 +21,14 @@ export default function Home() {
         <header className="title">
           <h1>
             <Bottle hue={130} scale={2} className={anim.bob} />
-            <span>{first} <em>{second}</em></span>
+            <span>{first} <em>{rest.join(' ')}</em></span>
             <Bottle hue={330} scale={2} className={anim.bob} />
           </h1>
         </header>
         <div className="dash">
-          <Rules />
-          <PlayPanel />
-          <Leaderboard />
+          <PlayPanel config={config} />
+          <Rules config={config} />
+          <Leaderboard config={config} />
         </div>
       </main>
     </>

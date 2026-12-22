@@ -50,5 +50,25 @@ export class Grid {
     edge.forEach(([x, y]) => o.set(x, y, ch));
     return o;
   }
+  // Doubles the resolution and rounds off stair-steps (Scale2x).
+  smooth() {
+    const o = new Grid(this.w * 2, this.h * 2);
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+      const p = this.get(x, y), a = this.get(x, y - 1), b = this.get(x + 1, y), c = this.get(x - 1, y), d = this.get(x, y + 1);
+      o.set(2 * x, 2 * y, c === a && c !== d && a !== b ? a : p).set(2 * x + 1, 2 * y, a === b && a !== c && b !== d ? b : p);
+      o.set(2 * x, 2 * y + 1, d === c && d !== b && c !== a ? c : p).set(2 * x + 1, 2 * y + 1, b === d && b !== a && d !== c ? d : p);
+    }
+    return o;
+  }
+  // Recolours a block, but only where one of the characters in `on` already is.
+  paint(x, y, w, h, ch, on) {
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (on.includes(this.get(i, j))) this.set(i, j, ch);
+    return this;
+  }
+  hiRes() {
+    const rows = this.outline().rows();
+    rows.res = 2;
+    return rows;
+  }
   rows() { return this.c.map((r) => r.join('')); }
 }

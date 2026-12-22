@@ -1,15 +1,14 @@
 {
   "title": "Arithmetic Alchemy",
-  "defaultMode": "easy",
+  "defaultClass": 3,
   "maxNameLength": 14,
   "leaderboard": {
-    "maxEntries": 8,
-    "storeLimit": 100,
     "maxPotions": 5000,
     "refreshMs": 10000
   },
   "game": {
     "startingGold": 0,
+    "graceSeconds": 4,
     "bonusPerExtraWay": 5,
     "streakStep": 0.5,
     "queueSize": 4,
@@ -18,48 +17,20 @@
     "feedbackSeconds": 1.8,
     "perfectBonus": 10
   },
-  "modes": {
-    "easy": {
-      "label": "Easy",
-      "grades": "Class 2-3",
-      "min": 2,
-      "max": 5,
-      "patience": 40,
-      "lives": 5,
-      "gold": 10,
-      "blurb": "Tables 2 to 5, as first built in Class 2. Very patient customers."
-    },
-    "medium": {
-      "label": "Medium",
-      "grades": "Class 3-4",
-      "min": 2,
-      "max": 10,
-      "patience": 30,
-      "lives": 4,
-      "gold": 15,
-      "blurb": "Tables 2 to 10, the core of Class 3 NCERT maths."
-    },
-    "hard": {
-      "label": "Hard",
-      "grades": "Class 5-6",
-      "min": 2,
-      "max": 12,
-      "patience": 24,
-      "lives": 3,
-      "gold": 20,
-      "blurb": "Tables 2 to 12. Goes past 10 for extra challenge."
-    },
-    "hardcore": {
-      "label": "Hardcore",
-      "grades": "Class 6+",
-      "min": 2,
-      "max": 12,
-      "patience": 14,
-      "lives": 2,
-      "gold": 30,
-      "blurb": "Tables 2 to 12 with tiny patience and few hearts."
-    }
-  },
+  "classes": [
+    {"min": 1, "max": 3, "patience": 45, "lives": 5, "gold": 10},
+    {"min": 2, "max": 5, "patience": 40, "lives": 5, "gold": 10},
+    {"min": 2, "max": 6, "patience": 36, "lives": 5, "gold": 12},
+    {"min": 2, "max": 8, "patience": 32, "lives": 4, "gold": 14},
+    {"min": 2, "max": 10, "patience": 30, "lives": 4, "gold": 15},
+    {"min": 2, "max": 11, "patience": 28, "lives": 4, "gold": 18},
+    {"min": 2, "max": 12, "patience": 26, "lives": 3, "gold": 20},
+    {"min": 2, "max": 12, "patience": 22, "lives": 3, "gold": 22},
+    {"min": 2, "max": 13, "patience": 20, "lives": 3, "gold": 25},
+    {"min": 2, "max": 14, "patience": 18, "lives": 3, "gold": 28},
+    {"min": 2, "max": 15, "patience": 16, "lives": 2, "gold": 30},
+    {"min": 2, "max": 16, "patience": 14, "lives": 2, "gold": 32}
+  ],
   "rules": [
     "A customer asks for a potion number, like 48.",
     "Click two bottles. They multiply: 6 x 8 = 48.",

@@ -1,0 +1,15 @@
+.admin { height: 100dvh; display: grid; place-items: center; background: radial-gradient(#5a3a22, #160c05); color: var(--cream); font-size: 16px; }
+.a-box { display: flex; flex-direction: column; gap: 12px; width: min(720px, 94vw); height: 92dvh; padding: 18px; background: #3b2414; border: 6px solid var(--gold-d); border-radius: 18px; box-shadow: 0 0 0 4px var(--ink); }
+.admin header, .admin nav, .admin footer { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.admin h1 { font-size: 18px; color: var(--gold2); }
+.admin section { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--ink); border-radius: 10px; }
+.admin button, .admin a { padding: 8px 14px; font: 700 15px var(--body); color: var(--cream); background: #6b4326; border: 3px solid var(--gold-d); border-radius: 8px; cursor: pointer; text-decoration: none; }
+.admin nav button { flex: 1; }
+.admin button.on { background: var(--gold); color: var(--ink); }
+.admin button:disabled { opacity: .4; cursor: default; }
+.a-row { display: grid; grid-template-columns: 1fr auto 5em auto; align-items: center; gap: 8px; }
+.a-row b { text-align: center; color: var(--gold2); }
+.a-text { display: flex; gap: 8px; align-items: center; }
+.a-text input { flex: 1; min-width: 0; padding: 8px; font: 15px var(--body); color: var(--cream); background: #3b2414; border: 2px solid var(--gold-d); border-radius: 6px; outline: none; }
+.admin input:focus { border-color: var(--gold2); }
+.admin p { min-height: 1.5em; max-height: 4.5em; overflow: hidden; color: var(--gold2); }

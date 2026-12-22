@@ -1,7 +1,7 @@
-import { config } from '@/config';
+import { config as defaults } from '@/config';
 import Panel from './Panel';
 
-export default function Rules() {
+export default function Rules({ config = defaults }) {
   return (
     <Panel title="HOW TO PLAY">
       <ol className="rules">

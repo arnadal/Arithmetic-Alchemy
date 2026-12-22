@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import PixelArt from './Pixel';
 import { Grid } from './draw';
 import { Alchemist, ManekiNeko } from './Characters';
@@ -18,6 +19,11 @@ const kama = () => {
   return g.outline().rows();
 };
 const KAMA = kama();
+
+// Click a prop and it reacts. Toggles a class directly, so nothing re-renders.
+const Poke = ({ fx = 'a-wiggle', children }) => (
+  <g className="poke" onClick={(e) => e.currentTarget.classList.add(fx)} onAnimationEnd={(e) => e.currentTarget.classList.remove(fx)}>{children}</g>
+);
 
 const Stop = ({ o, c, a = 1 }) => <stop offset={o} stopColor={c} stopOpacity={a} />;
 
@@ -157,24 +163,35 @@ const Hearth = () => (
   </g>
 );
 
-// The potioneer's workshop at sunset. Window light is the only light: it pours across the front of the room.
-export function WorkshopMap({ children, className, slice = false }) {
+// Memoised so the game's timer ticks don't redraw the whole room.
+const Backdrop = memo(function Backdrop() {
   return (
-    <svg viewBox="0 0 640 360" preserveAspectRatio={slice ? 'xMidYMid slice' : 'xMidYMid meet'} className={className} role="img" aria-label="The alchemist's workshop at sunset">
+    <>
       <Defs />
       <rect width="640" height="236" fill="url(#aa-wall)" />
       <rect y="198" width="640" height="38" fill="#241509" />
       {Array.from({ length: 46 }, (_, i) => <rect key={i} x={i * 14} y="204" width="1" height="32" fill="#120a05" opacity=".7" />)}
       <rect y="196" width="640" height="6" fill="#3b2616" />
       <rect width="640" height="236" fill="url(#aa-glow)" />
-      <Window /><Rafters /><Shelves /><Noren /><Scroll />
-      <Lantern x={122} y={24} scale={2} /><Lantern x={494} y={24} scale={2} />
+      <Window /><Rafters /><Poke><Shelves /></Poke><Poke fx="a-swing"><Noren /></Poke><Poke fx="a-swing"><Scroll /></Poke>
+      <Poke fx="a-swing"><Lantern x={122} y={24} scale={2} /></Poke><Poke fx="a-swing"><Lantern x={494} y={24} scale={2} /></Poke>
+      <g pointerEvents="none">
       <text x="138" y="56" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f7e8c8" opacity=".8" fontFamily={JP}>薬</text>
       <text x="510" y="56" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f7e8c8" opacity=".8" fontFamily={JP}>薬</text>
-      <Floor /><Barrel /><Hearth />
-      <g className={anim.idle}><Alchemist x={396} y={126} scale={2} /></g>
-      <Counter /><Soroban />
-      <g className={anim.idle} style={delay(1, 0.5)}><ManekiNeko x={472} y={192} scale={2} /></g>
+      </g>
+      <Floor /><Poke fx="a-squash"><Barrel /></Poke><Poke fx="a-squash"><Hearth /></Poke>
+      <Poke fx="a-hop"><g className={anim.idle}><Alchemist x={396} y={126} scale={2} /></g></Poke>
+      <Counter /><Poke><Soroban /></Poke>
+      <Poke fx="a-hop"><g className={anim.idle} style={delay(1, 0.5)}><ManekiNeko x={472} y={192} scale={2} /></g></Poke>
+    </>
+  );
+});
+
+// The potioneer's workshop at sunset. Window light is the only light: it pours across the front of the room.
+export function WorkshopMap({ children, className, slice = false }) {
+  return (
+    <svg viewBox="0 0 640 360" preserveAspectRatio={slice ? 'xMidYMid slice' : 'xMidYMid meet'} className={className} role="img" aria-label="The alchemist's workshop at sunset">
+      <Backdrop />
       {children}
       <g pointerEvents="none"><rect width="640" height="360" fill="url(#aa-warm)" /><rect width="640" height="360" fill="url(#aa-vig)" /></g>
     </svg>

@@ -3,7 +3,7 @@ import '@/lib/animations/animations.css';
 
 export const metadata = {
   title: 'Arithmetic Alchemy',
-  description: 'Brew potions, master multiplication. A pixel-art times-tables game.',
+  description: 'Brew potions, master multiplication. A pixel-art multiplication tables game.',
   manifest: '/site.webmanifest',
   icons: { icon: '/favicon.svg', apple: '/icon-192.png' }
 };

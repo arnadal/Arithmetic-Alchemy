@@ -27,6 +27,16 @@
 .a-fall { animation: fall var(--d) linear var(--t) infinite; }
 .a-jolt { animation: jolt .3s steps(4); }
 
+@keyframes confetti { to { transform: translate(var(--sway), 108vh) rotate(720deg); } }
+@keyframes wiggle { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes hop { 40% { transform: translateY(-9px); } 70% { transform: translateY(0); } 85% { transform: translateY(-3px); } }
+@keyframes squash { 30% { transform: scale(1.08, .9); } 60% { transform: scale(.95, 1.06); } }
+.poke { cursor: pointer; transform-box: fill-box; transform-origin: center bottom; }
+.a-wiggle { animation: wiggle .5s steps(6); }
+.a-hop { animation: hop .6s steps(8); }
+.a-squash { animation: squash .45s steps(6); }
+.a-swing { animation: wiggle .8s ease-in-out; transform-origin: center top; }
+
 /* Animates SVG groups around their own centre */
 .a-twinkle, .a-bubble, .a-flicker, .a-idle, .a-pop { transform-box: fill-box; transform-origin: center bottom; }
 

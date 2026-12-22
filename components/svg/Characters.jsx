@@ -13,7 +13,13 @@ const alchemist = () => {
   g.rect(13, 12, 1, 2, 'e').rect(18, 12, 1, 2, 'e').rect(12, 11, 3, 1, 'w').rect(17, 11, 3, 1, 'w');
   g.rect(10, 15, 2, 1, 'p').rect(20, 15, 2, 1, 'p').rect(15, 14, 2, 2, 'z');
   g.ellipse(16, 17, 5.5, 3, 'w', 16).trap(19, 26, 11, 21, 14, 18, 'w');
-  return g.outline().rows();
+  const d = g.smooth();
+  d.paint(26, 24, 1, 2, 'W', 'e').paint(36, 24, 1, 2, 'W', 'e').paint(24, 7, 8, 2, '1', 'h').paint(22, 10, 4, 2, '1', 'h'); // eye glints, hair shine
+  d.paint(6, 86, 52, 2, 'Y', 'in').paint(2, 68, 60, 2, 'Y', 'in').paint(12, 70, 40, 1, '2', 'o').paint(30, 66, 4, 6, 'Y', 'o'); // gold trim, sash knot
+  [14, 20, 44].forEach((x) => d.paint(x, 74, 2, 12, '4', 'i').paint(x + 2, 76, 1, 10, '5', 'i')); // robe folds
+  [[12, 56], [48, 60], [18, 80], [38, 78]].forEach(([x, y]) => d.paint(x, y + 1, 4, 1, 'Y', 'in').paint(x + 1, y, 2, 3, 'Y', 'in')); // stars
+  d.paint(30, 40, 1, 10, 'i', 'w').paint(34, 40, 1, 8, 'i', 'w'); // beard strands
+  return d.hiRes();
 };
 
 const customer = (kasa) => {
@@ -26,7 +32,12 @@ const customer = (kasa) => {
   g.rect(16, 1, 2, 2, 'a').rect(5, 33, 6, 3, 't').rect(13, 33, 6, 3, 't');
   const out = new Grid(24, 40).paste(g, 0, 4);
   if (kasa) out.trap(0, 7, 11, 13, 1, 23, 'g').trap(0, 7, 12, 13, 12, 23, 'G');
-  return out.outline().rows();
+  const d = out.smooth();
+  d.paint(18, 26, 1, 2, 'W', 'e').paint(28, 26, 1, 2, 'W', 'e').paint(16, 11, 7, 2, '1', 'h').paint(14, 14, 3, 2, '1', 'h');
+  [[9, 46], [33, 44], [13, 62], [30, 66], [3, 48], [41, 54], [19, 70]].forEach(([x, y]) => d.paint(x, y + 1, 3, 1, '3', 'cC').paint(x + 1, y, 1, 3, '3', 'cC')); // blossoms
+  d.paint(10, 54, 28, 1, 'Y', 'b').paint(22, 54, 4, 8, 'Y', 'b').paint(10, 61, 28, 1, '6', 'b'); // obi cord and knot
+  d.paint(12, 63, 1, 10, '2', 'c').paint(35, 63, 1, 10, '2', 'cC').paint(2, 56, 8, 1, 'Y', 'cC').paint(38, 56, 8, 1, 'Y', 'cC'); // folds, sleeve trim
+  return d.hiRes();
 };
 
 const cat = () => {
@@ -34,7 +45,11 @@ const cat = () => {
   g.ellipse(7, 13, 5.5, 5, 'w').ellipse(7, 6.5, 5.5, 4.5, 'w').rect(2, 1, 3, 3, 'w').rect(9, 1, 3, 3, 'w').rect(11, 5, 3, 7, 'w');
   g.rect(3, 2, 1, 1, 'p').rect(10, 2, 1, 1, 'p').rect(4, 6, 1, 2, 'e').rect(9, 6, 1, 2, 'e').rect(7, 8, 1, 1, 'p');
   g.ellipse(4, 4.5, 2, 1.5, 'o').rect(3, 10, 8, 1, 'r').rect(6, 11, 2, 2, 's');
-  return g.outline().rows();
+  const d = g.smooth();
+  d.paint(8, 12, 1, 2, 'W', 'e').paint(18, 12, 1, 2, 'W', 'e').paint(13, 24, 2, 1, 'e', 's'); // eyes, bell slot
+  [[1, 15], [1, 17], [23, 15], [23, 17]].forEach(([x, y]) => d.paint(x, y, 4, 1, 'e', 'w')); // whiskers
+  d.paint(6, 32, 1, 3, 'e', 'w').paint(10, 32, 1, 3, 'e', 'w').paint(18, 32, 1, 3, 'e', 'w'); // paws
+  return d.hiRes();
 };
 
 const ALCHEMIST = alchemist();

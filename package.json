@@ -2,7 +2,7 @@
   "name": "arithmetic-alchemy",
   "author": "AR Nadal Verma",
   "description": "An interesting arithmetic game for alchemists who are interested",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "private": true,
   "scripts": {
