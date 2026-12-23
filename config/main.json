@@ -4,8 +4,10 @@
   "maxNameLength": 14,
   "lobbyMusic": true,
   "gameMusic": true,
+  "twists": { "combo": 1, "comboGold": 2, "lucky": 1, "luckyAfter": 5, "luckySeconds": 10, "luckyMultiplier": 2, "yokai": 1, "night": 1, "nightSeconds": 60 },
+  "playlist": [],
   "leaderboard": {
-    "maxPotions": 5000,
+    "maxPotions": 100000,
     "refreshMs": 10000
   },
   "game": {

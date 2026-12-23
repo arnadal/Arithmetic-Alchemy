@@ -35,6 +35,7 @@ function Waiting({ customer, index }) {
         <g className={index === 0 ? anim.idle : ''} opacity={index === 0 ? 1 : 0.9}><Customer look={LOOKS[customer.look]} y={216} scale={2} /></g>
         <rect x="5" y="204" width="42" height="7" fill="#24150b" /><rect x="6" y="205" width={40 * ratio} height="5" fill={customer.hold > 0 ? '#6fc3ff' : timerColor(ratio)} />
         {customer.found.length > 0 && <Sparkle x={38} y={186} scale={2} className={anim.twinkle} />}
+        {customer.yokai && !customer.found.length && <text x="26" y="198" textAnchor="middle" fontSize="18">👹</text>}
       </g>
     </g>
   );
@@ -65,8 +66,8 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
   // Saves unfinished games left through the browser (Back, refresh or closing the tab).
   useEffect(() => {
     const leave = () => {
-      const { over, sold } = latest.current;
-      if (!over && sold) postScore({ name, cls, potions: sold }).catch(() => {});
+      const { over, sold, gold } = latest.current;
+      if (!over && sold) postScore({ name, cls, gold }).catch(() => {});
     };
     window.addEventListener('pagehide', leave);
     return () => { window.removeEventListener('pagehide', leave); leave(); };
@@ -81,22 +82,34 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
 
   useEffect(() => {
     if (!s.over || s.sold === 0) return;
-    postScore({ name, cls, potions: s.sold })
+    postScore({ name, cls, gold: s.gold })
       .then(async (r) => {
         if (!r.ok) return setSaved('Could not save your score.');
         setSaved('Score saved to the leaderboard!');
         if ((await r.json()).record) setRecord(true);
       })
       .catch(() => setSaved('Could not save your score.'));
-  }, [s.over, s.sold, name, cls]);
+  }, [s.over, s.sold, s.gold, name, cls]);
+
+  const T = s.cfg.twists;
+  const combo = T.combo && s.streak > 1 ? s.streak : 0;
+  const twist = (title, text) => <p className="twist" role="status"><b>{title}</b>{text}</p>;
+  const dusk = T.night ? s.dusk ?? 0 : 0;
 
   return (
-    <div className="game">
+    <div className={`game ${s.lucky > 0 ? 'lucky' : ''} ${dusk >= 1 ? 'night' : ''}`} style={{ '--fire': 1 + Math.min(combo, 8) * 0.12, '--dusk': dusk * 0.8 }}>
       <WorkshopMap slice>
         {s.queue.map((c, i) => <Waiting key={c.id} customer={c} index={i} />)}
         <Plaque customer={front} picks={s.picks} fb={s.fb} />
       </WorkshopMap>
 
+      <div className="twists">
+        {front.yokai && !front.found.length && twist('YOKAI HUNT', 'Solve it to capture the yokai!')}
+        {s.yokai?.length > 0 && twist('YOKAI ESCAPED', 'It will come back soon.')}
+        {dusk >= 1 && twist('FIREWORKS', 'Night has fallen. Enjoy the show!')}
+        {combo > 0 && twist('COMBO FIRE', 'Keep answering right for more gold!')}
+        {s.lucky > 0 && twist('LUCKY CAT TIME', `Gold x${T.luckyMultiplier} for ${Math.ceil(s.lucky)}s!`)}
+      </div>
       <div className="hud">
         <button className="chip btn-chip" onClick={() => dispatch({ type: 'end' })}>RETURN</button>
         <span className="chip">{name}<span className="badge">Class {cls}</span></span>
@@ -125,7 +138,7 @@ export default function GameStage({ name, cls, cfg, onRestart }) {
             <h2 className="panel-title">SHOP CLOSED</h2>
             <p>Potions sold: <b>{s.sold}</b></p><p>Gold earned: <b>{s.gold}</b></p><p>Best streak: <b>{s.best}</b></p>
             <p className="hint">{saved}</p>
-            <div className="btns"><button className="btn" onClick={onRestart}>PLAY AGAIN</button><button className="btn alt" onClick={() => router.push('/')}>RETURN</button></div>
+            <div className="btns"><button className="btn" onClick={onRestart}>PLAY AGAIN</button><button className="chip btn-chip" style={{ justifyContent: 'center' }} onClick={() => router.push('/')}>RETURN</button></div>
           </div>
         </div>
       )}

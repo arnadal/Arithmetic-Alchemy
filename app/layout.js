@@ -1,5 +1,7 @@
 import './globals.css';
 import '@/lib/animations/animations.css';
+import { Suspense } from 'react';
+import Music from '@/components/Music';
 
 export const metadata = {
   title: 'Arithmetic Alchemy',
@@ -13,7 +15,7 @@ export const viewport = { themeColor: '#3b2414' };
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<Suspense><Music /></Suspense></body>
     </html>
   );
 }

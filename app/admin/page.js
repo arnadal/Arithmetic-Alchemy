@@ -5,7 +5,8 @@ import { LIMITS, STEP, TOGGLES, validate } from '@/lib/settings';
 import Panel, { LobbyBackground } from '@/components/Panel';
 import './admin.css';
 
-const TABS = ['Game', 'Classes', 'Leaderboard', 'Rules'];
+const TABS = ['Game', 'Classes', 'Twists', 'Music', 'Leaderboard', 'Rules'];
+const TRACKS = JSON.parse(process.env.TRACKS);
 
 function Row({ label, value, range: [lo, hi], step = 1, onChange }) {
   const move = (d) => onChange(Math.min(hi, Math.max(lo, Math.round((value + d * step) * 10) / 10)));
@@ -24,6 +25,12 @@ export default function Admin() {
   const [tab, setTab] = useState(TABS[0]);
   const [cls, setCls] = useState(1);
   const [msg, setMsg] = useState('');
+  const [playing, setPlaying] = useState('');
+  useEffect(() => {
+    const show = (e) => setPlaying(e.detail);
+    window.addEventListener('aa-track', show);
+    return () => window.removeEventListener('aa-track', show);
+  }, []);
 
   const request = async (method, body) => {
     try {
@@ -85,6 +92,26 @@ export default function Admin() {
             <hr />
             {rows(cfg.classes[cls - 1], LIMITS.cls, (c) => set({ classes: cfg.classes.map((old, i) => (i === cls - 1 ? c : old)) }))}
           </>}
+          {tab === 'Twists' && Object.entries(LIMITS.twists).map(([k, r]) => {
+            const v = cfg.twists[k], save = (n) => set({ twists: { ...cfg.twists, [k]: n } });
+            if (r[1] !== 1) return <Row key={k} label={r[3]} value={v} range={r} onChange={save} />;
+            return <div className="a-row" key={k}><span>{r[3]}</span><button className={v ? 'btn' : 'btn alt'} aria-pressed={!!v} onClick={() => save(1 - v)}>{v ? 'ON' : 'OFF'}</button></div>;
+          })}
+          {tab === 'Music' && (() => {
+            const list = cfg.playlist?.length ? cfg.playlist.filter((t) => TRACKS.includes(t)) : TRACKS;
+            const save = (playlist) => set({ playlist });
+            return [...list, ...TRACKS.filter((t) => !list.includes(t))].map((t) => {
+              const i = list.indexOf(t), on = i >= 0;
+              return (
+                <div className="a-text" key={t}>
+                  <span style={{ flex: 1 }}>{t}{t === playing && <b style={{ color: 'var(--gold2)' }}> ♪ NOW PLAYING</b>}</span>
+                  <button className="btn alt" disabled={!on || !!errors} onClick={() => request('POST', { ...cfg, jump: { track: t, at: 0 } }).then(() => window.dispatchEvent(new Event('aa-reload')))} aria-label={`Play ${t} for everyone`}>▶</button>
+                  <button className="btn alt" disabled={i < 1} onClick={() => save(list.map((x, j) => (j === i - 1 ? t : j === i ? list[i - 1] : x)))} aria-label={`Move ${t} up`}>▲</button>
+                  <button className={on ? 'btn' : 'btn alt'} disabled={on && list.length < 2} onClick={() => save(on ? list.filter((x) => x !== t) : [...list, t])}>{on ? 'ON' : 'OFF'}</button>
+                </div>
+              );
+            });
+          })()}
           {tab === 'Leaderboard' && <>
             {rows(cfg.leaderboard, LIMITS.leaderboard, (leaderboard) => set({ leaderboard }))}
             <hr />

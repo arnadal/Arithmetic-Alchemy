@@ -65,6 +65,8 @@ const Outside = () => (
       <g key={i}><circle cx={x} cy={y} r={r} fill="#e88aa8" /><circle cx={x - 2} cy={y - 2} r={r * 0.7} fill="#f6a9c2" /><circle cx={x - 3} cy={y - 3} r={r * 0.35} fill="#ffd0c0" /></g>
     ))}
     {PETALS.map((p, i) => <ellipse key={i} cx={p.x} cy="42" rx="2.6" ry="1.6" fill="#f9b6cc" className={anim.fall} style={{ '--d': `${p.d}s`, '--t': `${p.t}s`, '--sway': `${p.sway}px` }} />)}
+    <rect className="dusk" x="166" y="40" width="308" height="96" fill="#070a26" />
+    <g className="fireworks">{[[210, 66, '#ffd23f'], [300, 58, '#ff6b9e'], [380, 74, '#7fe0ff']].map(([x, y, c], i) => <circle key={x} cx={x} cy={y} r="16" fill="none" stroke={c} strokeWidth="6" strokeDasharray="2 6" style={{ animationDelay: `${i * 0.4}s` }} />)}</g>
   </g>
 );
 
@@ -158,7 +160,7 @@ const Hearth = () => (
     {[560, 584, 608].map((x) => <line key={x} x1={x} y1="278" x2={x} y2="298" stroke="#2a2830" strokeWidth="1.5" />)}<line x1="536" y1="288" x2="632" y2="288" stroke="#2a2830" strokeWidth="1.5" />
     <ellipse cx="584" cy="268" rx="52" ry="16" fill="#ff8a30" className={anim.glow} opacity=".2" />
     <PixelArt rows={KAMA} palette={{ k: '#1f1410', d: '#2d2a3a', i: '#4a4660', l: '#6e6a88', r: '#3a3650', g: '#78e05c', h: '#c8ff9a' }} x={546} y={210} scale={2} title="Bubbling cauldron" />
-    {[560, 574, 590].map((x, i) => <Fire key={x} x={x} y={i === 1 ? 244 : 250} scale={2} />)}
+    <g className="fires">{[560, 574, 590].map((x, i) => <Fire key={x} x={x} y={i === 1 ? 244 : 250} scale={2} />)}</g>
     {[564, 580, 596].map((x, i) => <rect key={x} x={x} y="206" width="3" height="3" fill="#c8ff9a" className={anim.bubble} style={delay(i, 0.8)} />)}
   </g>
 );
@@ -182,7 +184,7 @@ const Backdrop = memo(function Backdrop() {
       <Floor /><Poke fx="a-squash"><Barrel /></Poke><Poke fx="a-squash"><Hearth /></Poke>
       <Poke fx="a-hop"><g className={anim.idle}><Alchemist x={396} y={126} scale={2} /></g></Poke>
       <Counter /><Poke><Soroban /></Poke>
-      <Poke fx="a-hop"><g className={anim.idle} style={delay(1, 0.5)}><ManekiNeko x={472} y={192} scale={2} /></g></Poke>
+      <Poke fx="a-hop"><g className="neko"><g className={anim.idle} style={delay(1, 0.5)}><ManekiNeko x={472} y={192} scale={2} /></g></g></Poke>
     </>
   );
 });

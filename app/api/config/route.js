@@ -5,7 +5,7 @@ const send = (body, status = 200) => NextResponse.json(body, { status });
 
 export async function GET() {
   await connection();
-  return send({ config: getConfig() });
+  return send({ config: getConfig(), now: Date.now() });
 }
 
 export async function POST(req) {
